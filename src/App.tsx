@@ -12,6 +12,15 @@ const uid = () => crypto.randomUUID()
 
 type Tab = 'home' | 'actions' | 'todo' | 'status' | 'settings'
 
+const ATTRIBUTE_DESCRIPTIONS: Record<AttributeName, string> = {
+  '力': '運動・体力づくり',
+  '知性': '読書・学習',
+  '性格': '思いやり・感謝',
+  '端麗さ': '身だしなみ・自己管理',
+  'カリスマ性': '生活習慣・環境づくり',
+  '将来性': '資産管理・キャリア',
+}
+
 export default function App() {
   const [tab, setTab] = useState<Tab>('home')
   const [ready, setReady] = useState(false)
@@ -163,7 +172,7 @@ function HomePage({ actions, records, lv, exp, onAward }: { actions: ActionItem[
   return <>
     <header className="page-header"><div><p className="eyebrow">TODAY</p><h1>今日の記録</h1></div></header>
     <section className="status-strip">
-      {ATTRIBUTES.map(name => <div className="mini-status" key={name}><span>{name}</span><strong>Lv.{lv[name]}</strong></div>)}
+      {ATTRIBUTES.map(name => <div className="mini-status" key={name}><span>{name}</span><strong>Lv.{lv[name]}</strong><small>{ATTRIBUTE_DESCRIPTIONS[name]}</small></div>)}
     </section>
     <section>
       <h2>継続項目</h2>
